@@ -1,0 +1,14 @@
+{
+  "Home": {
+    "title": "Pagina principală",
+    "metadata": {
+      "description": "Site-ul NekoraMonster este disponibil în română, rusă și engleză. Alege limba și tema luminoasă sau întunecată."
+    }
+  },
+  "ThemeToggle": {
+    "label": "Schimbă tema"
+  },
+  "LanguageSwitcher": {
+    "label": "Limbă"
+  }
+}

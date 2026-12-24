@@ -114,6 +114,11 @@ Apply Tailwind guidance only in projects using Tailwind.
 - Use Awwwards for reference discovery, Context7 for version-specific documentation, shadcn for registry searches after checking local primitives, and Next DevTools for compatible running Next.js apps. Use `vercel-react-best-practices` for React, `web-design-guidelines` for UI review and the GSAP Skill for the effect in use. Use `security-best-practices` for a security review and `security-threat-model` for trust boundaries and mitigations. Reserve full tool diagnostics for environment work.
 - Run browser MCPs headless by default. Use Playwright for interactions and saved screenshots, Chrome DevTools for console, network, performance and inline images. Keep demos, tool scratch files, logs, snapshots and traces outside the repository. With Playwright use `--output-dir` for automatic names and absolute external paths for explicit filenames. Use external paths for named Chrome logs. If Chrome denies external image writes, use an inline image or Playwright with existing sandbox permissions.
 
+## MVP testing
+
+- The homepage is under active redesign. During the MVP, add automated tests only when explicitly requested. Avoid locking in placeholder copy, styling, layout or temporary UI structure.
+- Keep running the existing Vitest and Playwright checks. Investigate failures and update assertions only when an intentional change makes an expectation obsolete. Preserve meaningful coverage and pre-push checks.
+
 ## Acceptance
 
 - Define observable outcomes. Run relevant configured lint, typecheck, tests and production checks. Check script side effects first and use documented dry runs for publishing or submission hooks. For documentation, check content, examples and links.

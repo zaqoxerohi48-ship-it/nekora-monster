@@ -1,0 +1,14 @@
+{
+  "Home": {
+    "title": "Home",
+    "metadata": {
+      "description": "Explore NekoraMonster in English, Romanian or Russian. Choose your language and switch between light and dark themes."
+    }
+  },
+  "ThemeToggle": {
+    "label": "Toggle color theme"
+  },
+  "LanguageSwitcher": {
+    "label": "Language"
+  }
+}
