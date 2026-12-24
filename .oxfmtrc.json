@@ -1,5 +1,6 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "ignorePatterns": ["src/app/(payload)/admin/importMap.js"],
   "semi": false,
   "tabWidth": 2,
   "singleQuote": true,
