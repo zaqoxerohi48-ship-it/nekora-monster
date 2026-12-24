@@ -8,3 +8,17 @@ test('the homepage loads and fits the viewport', async ({ page }) => {
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
   expect(overflow).toBeLessThanOrEqual(0)
 })
+
+test('the theme defaults to dark and persists across reloads', async ({ page }) => {
+  await page.goto('/')
+  const root = page.locator('html')
+  const toggle = page.getByRole('button', { name: 'Toggle color theme' })
+
+  await expect(root).toHaveClass(/\bdark\b/)
+  await toggle.click()
+  await expect(root).toHaveClass(/\blight\b/)
+  await page.reload()
+  await expect(root).toHaveClass(/\blight\b/)
+  await toggle.press('Enter')
+  await expect(root).toHaveClass(/\bdark\b/)
+})

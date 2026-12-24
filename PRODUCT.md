@@ -2,7 +2,7 @@
 
 ## Initial frontend
 
-Prepare a local frontend for development. Keep the generated English Next.js page at `/` with its heading, links and assets. Product content and branding remain open. See [DESIGN.md](DESIGN.md) for starter styles.
+Prepare a local frontend for development. Keep the generated English Next.js page at `/` with its heading, links and assets. Use [Sakura Ghost](DESIGN.md#sakura-ghost) as the default palette. Product content and other branding decisions remain open.
 
 This setup excludes backend services, 3D, GSAP, IndexNow and active tracking.
 

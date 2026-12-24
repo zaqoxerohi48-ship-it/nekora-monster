@@ -44,6 +44,46 @@ Keep SVG filter markup with the view. Move substantial Canvas and video processi
 | Choose a renderer   | Start with a sized poster and one media source. Show video when its first frame is ready. Add canvas only for a measured rendering need. Match the poster crop and implement cover scaling in canvas to avoid flashes or jumps. If video seeking is inadequate, evaluate an image sequence with a bounded `ImageBitmap` frame cache.                                           |
 | Budget and recover  | Choose preload for the actual LCP asset. Measure on target devices before setting resolution, DPR, frame count, cache size, duration or scroll distance. Avoid parallel heavy copies. On failure, reduced motion or constrained devices, keep the static composition usable. Close evicted bitmaps, stop animation loops and release decoders and video resources on teardown. |
 
+## Color themes
+
+[Global styles](src/app/globals.css) define the semantic colors. `next-themes` sets the class on `<html>` and remembers the selection. The toggle switches between light and dark. A saved System preference follows the operating system. Sonner uses the resolved theme and popover colors. Keep the SVG logo's original colors in both themes.
+
+### Sakura Bloom
+
+Light mode uses the `:root` palette and `color-scheme: light`.
+
+### Sakura Ghost
+
+Dark mode is the default on first visit. The `.dark` class sets the palette and `color-scheme: dark`.
+
+### Semantic tokens
+
+| Token                  | Sakura Bloom  | Sakura Ghost   | Use                                          |
+| ---------------------- | ------------- | -------------- | -------------------------------------------- |
+| `--background`         | `#fff8fa`     | `#151218`      | Page                                         |
+| `--foreground`         | `#291f29`     | `#faf1f6`      | Headings and body text                       |
+| `--card`               | `#ffffff`     | `#231d27`      | Cards, popovers and sidebar                  |
+| `--primary`            | `#a63868`     | `#f5a9c8`      | Primary actions and links                    |
+| `--primary-foreground` | `#ffffff`     | `--background` | Text and icons on primary actions            |
+| `--secondary`          | `#f2e5eb`     | `#382d3b`      | Secondary actions and accent surfaces        |
+| `--muted`              | `--secondary` | `--card`       | Subdued surfaces                             |
+| `--muted-foreground`   | `#746370`     | `#b6a6b5`      | Supporting text and placeholders             |
+| `--destructive`        | `#b91c1c`     | `#f87171`      | Error messages and destructive actions       |
+| `--border`             | `#e8d8e1`     | `#382d3b`      | Decorative dividers                          |
+| `--input`              | `#9c8293`     | `#79647c`      | Control boundaries on page and card surfaces |
+| `--ring`               | `--primary`   | `--primary`    | Keyboard focus                               |
+| `--chart-1`            | `#a63868`     | `#f5a9c8`      | Series 1                                     |
+| `--chart-2`            | `#7654a3`     | `#b6a0e8`      | Series 2                                     |
+| `--chart-3`            | `#357b78`     | `#80c5bb`      | Series 3                                     |
+| `--chart-4`            | `#a36a28`     | `#e4bb80`      | Series 4                                     |
+| `--chart-5`            | `#6277a3`     | `#91acdc`      | Series 5                                     |
+
+Pair each surface with its matching foreground utility, such as `bg-primary text-primary-foreground`. Card, popover, secondary and accent foregrounds use `--foreground`. Popovers use `--card` and accents use `--secondary`. Sidebar tokens mirror the card, foreground, primary, accent, border and ring roles.
+
+Keep focus rings opaque. On secondary or accent surfaces, use `border-muted-foreground` for essential control boundaries because `border-input` falls below 3:1 there.
+
 ## Starter defaults
 
-Keep the English Next.js starter page and its assets. Use Geist Sans and Geist Mono through next/font, the neutral light and dark tokens in src/app/globals.css, shadcn Base Nova and Lucide. Product branding remains open.
+Keep the English Next.js starter page and its assets. Use shadcn Base Nova and Lucide.
+
+Load both fonts through `next/font/google` with Latin, extended Latin and Cyrillic subsets. Use Playfair Display (`font-heading`, regular and italic) for `h1` through `h6` and Onest (`font-sans`) for all other text, including controls and code.

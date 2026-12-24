@@ -23,9 +23,9 @@ See [PRODUCT.md](PRODUCT.md) for scope and [DESIGN.md](DESIGN.md) for visual dec
 ## Project settings
 
 - Use Node.js 26 LTS, pnpm 12.18.0 and pnpm-lock.yaml. The project uses Next.js 16.5.3 App Router, React 19.3.1, TypeScript 5.9 and Tailwind CSS 4.3 via Turbopack.
-- Keep the root layout and starter page in src/app. Use Server Components by default. Import through `@/*` from src. Keep shadcn Base Nova components in src/components/ui and theme tokens in src/app/globals.css.
-- Run `pnpm dev` locally. Use `pnpm lint`, `pnpm format:check`, `pnpm typecheck` and `pnpm test:run` for individual checks. `pnpm build` runs all four before the production build. Run `pnpm test:e2e` separately. It rebuilds and serves on port 3210.
-- Husky runs lint-staged on commit and the full build before push. The initial local branch is main. Publishing requires approval.
+- Keep the root layout and starter page in src/app. Use Server Components by default. Import through `@/*` from src. Keep shadcn Base Nova components in src/shared/ui and theme tokens in src/app/globals.css.
+- Run `pnpm dev` locally. Use `pnpm lint`, `pnpm format:check`, `pnpm typecheck` and `pnpm test:run` for individual checks. `pnpm build` runs only the Next.js production build. Run `pnpm test:e2e` separately. It rebuilds and serves on port 3210.
+- Husky runs lint-staged on commit. Before push it runs all four individual checks followed by the production build. The initial local branch is main. Publishing requires approval.
 
 ## Scope and code quality
 
