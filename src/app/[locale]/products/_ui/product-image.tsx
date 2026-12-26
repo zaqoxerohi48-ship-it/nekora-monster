@@ -22,7 +22,7 @@ export function ProductImage({ media, size, alt, eager }: Props) {
       height={image.height}
       alt={media.alt?.trim() || alt}
       loading={eager ? 'eager' : 'lazy'}
-      className={size === 'card' ? 'aspect-square w-full rounded-lg object-contain' : 'h-auto w-full rounded-lg'}
+      className="aspect-square w-full rounded-lg bg-muted object-contain object-center"
     />
   )
 }

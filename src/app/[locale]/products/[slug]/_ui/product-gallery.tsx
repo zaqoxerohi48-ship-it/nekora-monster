@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
-import type { CatalogProduct } from '@/catalog/queries'
-import { ProductImage } from '@/catalog/ui/product-image'
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '@/shared/ui/carousel'
+import { ProductImage } from '../../_ui/product-image'
+import type { CatalogProduct } from '../../_utils/queries'
 import { GalleryVideo } from './gallery-video'
 
 export function ProductGallery({ product }: { product: CatalogProduct }) {
@@ -29,7 +29,7 @@ export function ProductGallery({ product }: { product: CatalogProduct }) {
   if (!slides?.length) return cover
   return (
     <Carousel aria-label={t('gallery')} className="w-full">
-      <CarouselContent className="items-center">
+      <CarouselContent>
         <CarouselItem>{cover}</CarouselItem>
         {slides}
       </CarouselContent>

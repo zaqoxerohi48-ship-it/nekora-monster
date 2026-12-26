@@ -128,9 +128,9 @@ export interface UserAuthOperations {
 export interface Product {
   id: number
   title: string
-  price?: number | null
+  price: number
   availability: 'in_stock' | 'out_of_stock' | 'preorder' | 'on_request'
-  series?: (number | null) | Series
+  series: number | Series
   /**
    * Строчные латинские буквы, цифры и дефисы. При изменении старые ссылки перестанут работать.
    */
@@ -145,20 +145,20 @@ export interface Product {
     | {
         label: string
         value: string
-        ro?: {
-          label?: string | null
-          value?: string | null
+        ro: {
+          label: string
+          value: string
         }
-        en?: {
-          label?: string | null
-          value?: string | null
+        en: {
+          label: string
+          value: string
         }
         id?: string | null
       }[]
     | null
   featured?: boolean | null
-  shortDescription?: string | null
-  description?: {
+  shortDescription: string
+  description: {
     root: {
       type: string
       children: {
@@ -172,11 +172,11 @@ export interface Product {
       version: number
     }
     [k: string]: unknown
-  } | null
-  ro?: {
-    title?: string | null
-    shortDescription?: string | null
-    description?: {
+  }
+  ro: {
+    title: string
+    shortDescription: string
+    description: {
       root: {
         type: string
         children: {
@@ -190,13 +190,13 @@ export interface Product {
         version: number
       }
       [k: string]: unknown
-    } | null
+    }
     material?: string | null
   }
-  en?: {
-    title?: string | null
-    shortDescription?: string | null
-    description?: {
+  en: {
+    title: string
+    shortDescription: string
+    description: {
       root: {
         type: string
         children: {
@@ -210,7 +210,7 @@ export interface Product {
         version: number
       }
       [k: string]: unknown
-    } | null
+    }
     material?: string | null
   }
   coverImage: number | Media

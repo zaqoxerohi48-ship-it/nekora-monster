@@ -1,10 +1,10 @@
 import { Suspense } from 'react'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { catalogHref } from '@/catalog/urls'
 import { createMetadata } from '@/shared/seo'
 import { parsePageNumber } from '@/shared/utils/pagination'
 import { ProductGrid } from './_ui/product-grid'
 import { ProductGridSkeleton } from './_ui/product-grid-skeleton'
+import { catalogHref } from './_utils/urls'
 
 type Props = PageProps<'/[locale]/products'>
 

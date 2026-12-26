@@ -4,7 +4,7 @@ import type { Locale } from 'next-intl'
 import { io } from 'next/cache'
 import { getPayload } from 'payload'
 import config from '@/payload.config'
-import { localizeMedia, localizeProduct, productTranslations } from './localization'
+import { localizeMedia, localizeProduct, productLocales } from './localization'
 
 // Keep database reads outside the prerendered catalog shell.
 async function catalogPayload() {
@@ -40,7 +40,7 @@ export async function getProducts(locale: Locale, page: number) {
     ...result,
     docs: result.docs.map((product) => ({
       ...product,
-      title: (locale !== 'ru' && product[locale]?.title?.trim()) || product.title.trim(),
+      title: (locale === 'ru' ? product : product[locale]).title.trim(),
       coverImage: localizeMedia(product.coverImage, locale)
     }))
   }
@@ -51,7 +51,7 @@ export const getProduct = cache(async (slug: string, locale: Locale) => {
   const { docs } = await payload.find({
     ...publicProducts,
     depth: 1,
-    context: { catalogMedia: true },
+    context: { catalogMedia: true, productSlug: slug },
     populate: { media: { ...mediaFields, mimeType: true, sizes: { detail: true } } },
     where: { slug: { equals: slug } },
     limit: 1,
@@ -60,8 +60,7 @@ export const getProduct = cache(async (slug: string, locale: Locale) => {
   })
   const product = docs[0]
   if (!product) return null
-  const localized = localizeProduct(product, locale)
-  return localized && { ...product, ...localized }
+  return { ...product, ...localizeProduct(product, locale) }
 })
 
 export type CatalogProduct = NonNullable<Awaited<ReturnType<typeof getProduct>>>
@@ -80,8 +79,7 @@ export async function getSitemapProducts() {
       page
     })
     for (const product of result.docs) {
-      const { locales } = productTranslations(product)
-      if (locales.includes('ru')) products.push({ slug: product.slug, locales })
+      products.push({ slug: product.slug, locales: productLocales(product) })
     }
     if (!result.nextPage) return products
     page = result.nextPage

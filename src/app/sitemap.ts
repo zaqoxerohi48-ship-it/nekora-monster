@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
-import { getSitemapProducts } from '@/catalog/queries'
-import { productHref } from '@/catalog/urls'
+import { getSitemapProducts } from '@/app/[locale]/products/_utils/queries'
+import { productHref } from '@/app/[locale]/products/_utils/urls'
 import { languageAlternates } from '@/shared/i18n/navigation'
 import { routing } from '@/shared/i18n/routing'
 import { indexable } from '@/shared/seo/default-metadata'

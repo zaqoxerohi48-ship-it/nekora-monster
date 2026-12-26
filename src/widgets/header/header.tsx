@@ -1,4 +1,5 @@
 import { Suspense } from 'react'
+import { LayoutGridIcon, MessageCircleIcon, SparklesIcon, TagIcon } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { siteConfig } from '@/shared/config/site'
@@ -14,16 +15,16 @@ export function Header() {
   const navigation = {
     label: t('Navigation.main'),
     items: [
-      { href: '/products', label: t('Catalog.title') },
-      { href: '/new', label: t('Navigation.new') },
-      { href: '/sale', label: t('Navigation.sale') },
-      { href: '/contacts', label: t('Navigation.contacts') }
+      { href: '/products', label: t('Catalog.title'), icon: <LayoutGridIcon /> },
+      { href: '/new', label: t('Navigation.new'), icon: <SparklesIcon /> },
+      { href: '/sale', label: t('Navigation.sale'), icon: <TagIcon /> },
+      { href: '/contacts', label: t('Navigation.contacts'), icon: <MessageCircleIcon /> }
     ]
   } as const
 
   const controls = (
     <>
-      <Suspense fallback={<Skeleton className="h-9 w-28" />}>
+      <Suspense fallback={<Skeleton className="h-11 flex-1 lg:h-9 lg:w-28 lg:flex-none" />}>
         <LanguageSwitcher label={t('LanguageSwitcher.label')} />
       </Suspense>
       <ThemeToggle label={t('ThemeToggle.label')} />

@@ -1,11 +1,11 @@
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Locale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
-import type { CatalogProduct } from '@/catalog/queries'
-import { productJsonLd } from '@/catalog/seo'
-import { ProductOffer } from '@/catalog/ui/product-offer'
 import { BreadcrumbNav } from '@/shared/ui/breadcrumb-nav'
 import { JsonLd } from '@/shared/ui/json-ld'
+import { ProductOffer } from '../../_ui/product-offer'
+import type { CatalogProduct } from '../../_utils/queries'
+import { productJsonLd } from '../../_utils/seo'
 import { ProductGallery } from './product-gallery'
 
 export async function ProductDetails({ product, locale }: { product: CatalogProduct; locale: Locale }) {

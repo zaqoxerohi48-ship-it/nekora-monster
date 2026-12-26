@@ -97,7 +97,7 @@ export default buildConfig({
     ]
   }),
   sharp,
-  upload: { limits: { fileSize: MAX_UPLOAD_BYTES }, abortOnLimit: true },
+  upload: { limits: { fileSize: MAX_UPLOAD_BYTES }, abortOnLimit: true, responseOnLimit: 'Размер файла не должен превышать 32 МиБ.' },
   graphQL: { disable: true },
   typescript: { outputFile: path.resolve('src', 'payload-types.ts') },
   db: postgresAdapter({

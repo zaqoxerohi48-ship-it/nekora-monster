@@ -1,9 +1,9 @@
 import { getLocale, getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { getProducts } from '@/catalog/queries'
-import { catalogHref, type CatalogSearchParams } from '@/catalog/urls'
 import { PaginationNav } from '@/shared/ui/pagination-nav'
 import { parsePageNumber } from '@/shared/utils/pagination'
+import { getProducts } from '../_utils/queries'
+import { catalogHref, type CatalogSearchParams } from '../_utils/urls'
 import { ProductCard } from './product-card'
 
 type Props = {

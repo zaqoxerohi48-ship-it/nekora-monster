@@ -2,7 +2,7 @@
 
 import { useLocale } from 'next-intl'
 import { useParams, useSearchParams } from 'next/navigation'
-import { productHref } from '@/catalog/urls'
+import { productHref } from '@/app/[locale]/products/_utils/urls'
 import { getPathname, type LocalizedHref, usePathname } from '@/shared/i18n/navigation'
 import { routing } from '@/shared/i18n/routing'
 
@@ -21,7 +21,10 @@ export function LanguageSwitcher({ label }: { label: string }) {
 
   // Load the localized document so the root theme script runs before paint.
   return (
-    <nav aria-label={label} className="grid h-12 w-36 grid-cols-3 rounded-lg bg-secondary p-1 text-muted-foreground lg:h-9 lg:w-28">
+    <nav
+      aria-label={label}
+      className="grid h-11 min-w-0 flex-1 grid-cols-3 rounded-lg bg-secondary p-1 text-muted-foreground max-lg:gap-1 lg:h-9 lg:w-28 lg:flex-none"
+    >
       {routing.locales.map((locale) => (
         <a
           key={locale}

@@ -16,5 +16,17 @@ export function GalleryVideo({ src, poster, label }: { src: string; poster?: str
     }
   }, [api])
 
-  return <video ref={video} src={src} poster={poster} aria-label={label} controls muted playsInline preload="none" className="w-full rounded-lg" />
+  return (
+    <video
+      ref={video}
+      src={src}
+      poster={poster}
+      aria-label={label}
+      controls
+      muted
+      playsInline
+      preload="none"
+      className="aspect-square w-full rounded-lg bg-muted object-contain"
+    />
+  )
 }

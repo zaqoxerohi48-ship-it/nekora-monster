@@ -31,12 +31,12 @@ export function ThemeToggle({ label }: { label: string }) {
     <Button
       variant="outline"
       size="icon-lg"
-      className="transition-transform"
+      className="transition-colors max-lg:size-11 max-lg:border-0 max-lg:bg-secondary max-lg:hover:text-primary max-lg:active:text-primary dark:max-lg:bg-secondary"
       aria-label={label}
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
     >
-      <SunIcon className="hidden dark:block" aria-hidden="true" />
-      <MoonIcon className="dark:hidden" aria-hidden="true" />
+      <SunIcon className="hidden size-5 lg:size-4 dark:block" aria-hidden="true" />
+      <MoonIcon className="size-5 lg:size-4 dark:hidden" aria-hidden="true" />
     </Button>
   )
 }

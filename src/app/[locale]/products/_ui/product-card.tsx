@@ -1,8 +1,8 @@
-import { ProductImage } from '@/catalog/ui/product-image'
-import { ProductOffer } from '@/catalog/ui/product-offer'
-import { productHref } from '@/catalog/urls'
 import type { Product } from '@/payload-types'
 import { Link } from '@/shared/i18n/navigation'
+import { productHref } from '../_utils/urls'
+import { ProductImage } from './product-image'
+import { ProductOffer } from './product-offer'
 
 type Props = {
   product: Pick<Product, 'title' | 'slug' | 'price' | 'availability' | 'coverImage'>

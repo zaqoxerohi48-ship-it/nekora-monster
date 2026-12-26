@@ -1,13 +1,36 @@
-import type { CollapsibleField, CollectionConfig, NumberFieldSingleValidation } from 'payload'
+import {
+  type CollapsibleField,
+  type CollectionConfig,
+  type NumberFieldSingleValidation,
+  type RelationshipFieldSingleValidation,
+  type RichTextFieldValidation,
+  type SelectFieldSingleValidation,
+  ValidationError,
+  validations
+} from 'payload'
 import { siteConfig } from '../../shared/config/site.ts'
 import { isAdmin } from '../access.ts'
+import { readProducts } from '../product-access.ts'
+import { checkProductMedia, MAX_GALLERY_ITEMS } from '../product-media.ts'
+import { hasDescription, validPrice, validSeries } from '../product-validation.ts'
 import { slugField } from '../slug-field.ts'
-import { translations } from '../translations.ts'
+import { normalizeTranslation, requiredText, translations } from '../translations.ts'
 import { imagesOnly } from './media.ts'
 
-function validPrice(value: number) {
-  const rounded = Math.round(value * 100)
-  return value >= 0 && Number.isSafeInteger(rounded) && rounded / 100 === value
+function requiredDescription(language: string): RichTextFieldValidation {
+  return (value, options) => {
+    if (!hasDescription(value)) return `Добавьте полное описание на ${language} языке.`
+    return validations.richText(value, options)
+  }
+}
+
+const validateAvailability: SelectFieldSingleValidation = (value, options) =>
+  (typeof value === 'string' && validations.select(value, options) === true) || 'Укажите статус наличия товара.'
+
+const validateSeries: RelationshipFieldSingleValidation = async (value, { req }) => {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value)) return 'Укажите серию товара.'
+  const series = await req.payload.findByID({ collection: 'series', id: value, depth: 0, disableErrors: true, req })
+  return validSeries(series) || 'Выберите существующую серию с адресом и названиями на русском, румынском и английском языках.'
 }
 
 const validateOriginalPrice: NumberFieldSingleValidation = (value, { siblingData }) => {
@@ -31,18 +54,26 @@ export const Products: CollectionConfig = {
     create: isAdmin,
     update: isAdmin,
     delete: isAdmin,
-    read: (args) => {
-      if (isAdmin(args)) return true
-      return {
-        _status: { equals: 'published' },
-        title: { exists: true, not_equals: '' },
-        slug: { exists: true },
-        coverImage: { exists: true }
-      }
-    },
+    read: readProducts,
     readVersions: isAdmin
   },
   versions: { drafts: true },
+  hooks: {
+    beforeOperation: [
+      ({ operation, args, req }) => {
+        if (operation !== 'create' && operation !== 'update') return
+        // Payload uses parseFloat for numeric strings, which accepts a trailing non-numeric suffix.
+        for (const field of ['price', 'compareAtPrice'] as const) {
+          const value = args.data[field]
+          if (typeof value === 'string' && value.trim() && !/^-?\d+(\.\d+)?$/.test(value.trim())) {
+            const message = field === 'price' ? 'Укажите корректную цену в MDL.' : 'Укажите корректную старую цену в MDL.'
+            throw new ValidationError({ collection: 'products', errors: [{ path: field, message }], req }, req.t)
+          }
+        }
+      }
+    ],
+    beforeChange: [checkProductMedia]
+  },
   fields: [
     {
       type: 'group',
@@ -53,8 +84,7 @@ export const Products: CollectionConfig = {
           label: 'Название на русском',
           type: 'text',
           required: true,
-          validate: (value: string | null | undefined) =>
-            (typeof value === 'string' && Boolean(value.trim())) || 'Введите название товара на русском.'
+          validate: requiredText('название товара', 'русском')
         },
         {
           type: 'row',
@@ -63,13 +93,14 @@ export const Products: CollectionConfig = {
               name: 'price',
               label: `Цена (${siteConfig.currency})`,
               type: 'number',
-              min: 0,
-              validate: (value: number | null | undefined) =>
-                value == null || validPrice(value) || 'Укажите неотрицательную сумму с точностью до двух знаков после запятой.'
+              required: true,
+              min: 0.01,
+              validate: (value: unknown) => validPrice(value) || 'Укажите положительную цену в MDL с точностью до двух знаков после запятой.'
             },
             {
               name: 'availability',
               label: 'Наличие',
+              validate: validateAvailability,
               type: 'select',
               required: true,
               options: [
@@ -81,7 +112,13 @@ export const Products: CollectionConfig = {
             }
           ]
         },
-        { type: 'row', fields: [{ name: 'series', label: 'Серия', type: 'relationship', relationTo: 'series' }, { ...slugField }] },
+        {
+          type: 'row',
+          fields: [
+            { name: 'series', label: 'Серия', type: 'relationship', relationTo: 'series', required: true, validate: validateSeries },
+            { ...slugField }
+          ]
+        },
         {
           type: 'collapsible',
           label: 'Артикул, скидка и характеристики',
@@ -118,11 +155,23 @@ export const Products: CollectionConfig = {
                 {
                   type: 'row',
                   fields: [
-                    { name: 'label', label: 'Название на русском', type: 'text', required: true },
-                    { name: 'value', label: 'Значение на русском', type: 'text', required: true }
+                    {
+                      name: 'label',
+                      label: 'Название на русском',
+                      type: 'text',
+                      required: true,
+                      validate: requiredText('название характеристики', 'русском')
+                    },
+                    {
+                      name: 'value',
+                      label: 'Значение на русском',
+                      type: 'text',
+                      required: true,
+                      validate: requiredText('значение характеристики', 'русском')
+                    }
                   ]
                 },
-                ...translations.map(({ name, label }): CollapsibleField => ({
+                ...translations.map(({ name, label, language }): CollapsibleField => ({
                   type: 'collapsible',
                   label,
                   admin: { initCollapsed: true },
@@ -131,13 +180,26 @@ export const Products: CollectionConfig = {
                       type: 'group',
                       name,
                       label: false,
+                      hooks: { beforeValidate: [normalizeTranslation] },
                       admin: { hideGutter: true },
                       fields: [
                         {
                           type: 'row',
                           fields: [
-                            { name: 'label', label: 'Название', type: 'text' },
-                            { name: 'value', label: 'Значение', type: 'text' }
+                            {
+                              name: 'label',
+                              label: 'Название',
+                              type: 'text',
+                              required: true,
+                              validate: requiredText('название характеристики', language)
+                            },
+                            {
+                              name: 'value',
+                              label: 'Значение',
+                              type: 'text',
+                              required: true,
+                              validate: requiredText('значение характеристики', language)
+                            }
                           ]
                         }
                       ]
@@ -151,9 +213,16 @@ export const Products: CollectionConfig = {
         }
       ]
     },
-    { name: 'shortDescription', label: 'Краткое описание на русском', type: 'textarea', admin: { rows: 2 } },
-    { name: 'description', label: 'Полное описание на русском', type: 'richText' },
-    ...translations.map(({ name, label }): CollapsibleField => ({
+    {
+      name: 'shortDescription',
+      label: 'Краткое описание на русском',
+      type: 'textarea',
+      required: true,
+      validate: requiredText('краткое описание', 'русском'),
+      admin: { rows: 2 }
+    },
+    { name: 'description', label: 'Полное описание на русском', type: 'richText', required: true, validate: requiredDescription('русском') },
+    ...translations.map(({ name, label, language }): CollapsibleField => ({
       type: 'collapsible',
       label,
       admin: { initCollapsed: true },
@@ -162,11 +231,19 @@ export const Products: CollectionConfig = {
           type: 'group',
           name,
           label: false,
+          hooks: { beforeValidate: [normalizeTranslation] },
           admin: { hideGutter: true },
           fields: [
-            { name: 'title', label: 'Название', type: 'text' },
-            { name: 'shortDescription', label: 'Краткое описание', type: 'textarea', admin: { rows: 2 } },
-            { name: 'description', label: 'Полное описание', type: 'richText' },
+            { name: 'title', label: 'Название', type: 'text', required: true, validate: requiredText('название товара', language) },
+            {
+              name: 'shortDescription',
+              label: 'Краткое описание',
+              type: 'textarea',
+              required: true,
+              validate: requiredText('краткое описание', language),
+              admin: { rows: 2 }
+            },
+            { name: 'description', label: 'Полное описание', type: 'richText', required: true, validate: requiredDescription(language) },
             { name: 'material', label: 'Материал', type: 'text' }
           ]
         }
@@ -176,12 +253,20 @@ export const Products: CollectionConfig = {
       type: 'group',
       label: 'Фотографии и видео',
       fields: [
-        { name: 'coverImage', label: 'Обложка', type: 'upload', relationTo: 'media', required: true, filterOptions: imagesOnly },
+        {
+          name: 'coverImage',
+          label: 'Обложка',
+          type: 'upload',
+          relationTo: 'media',
+          required: true,
+          filterOptions: imagesOnly,
+          validate: (value: unknown) => (typeof value === 'number' && Number.isSafeInteger(value)) || 'Добавьте минимум одну фотографию товара.'
+        },
         {
           name: 'gallery',
           label: 'Галерея',
           type: 'array',
-          maxRows: 12,
+          maxRows: MAX_GALLERY_ITEMS,
           labels: { singular: 'фото или видео', plural: 'Фото и видео' },
           fields: [
             { name: 'asset', label: 'Фото или видео', type: 'upload', relationTo: 'media', required: true },
@@ -191,7 +276,14 @@ export const Products: CollectionConfig = {
               label,
               admin: { initCollapsed: true },
               fields: [
-                { type: 'group', name, label: false, admin: { hideGutter: true }, fields: [{ name: 'caption', label: 'Подпись', type: 'text' }] }
+                {
+                  type: 'group',
+                  name,
+                  label: false,
+                  hooks: { beforeValidate: [normalizeTranslation] },
+                  admin: { hideGutter: true },
+                  fields: [{ name: 'caption', label: 'Подпись', type: 'text' }]
+                }
               ]
             })),
             { name: 'poster', label: 'Обложка видео', type: 'upload', relationTo: 'media', filterOptions: imagesOnly }

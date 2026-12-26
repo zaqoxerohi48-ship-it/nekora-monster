@@ -1,9 +1,9 @@
 import { hasLocale } from 'next-intl'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { getProduct } from '@/catalog/queries'
-import { productMetadata } from '@/catalog/seo'
 import { routing } from '@/shared/i18n/routing'
+import { getProduct } from '../_utils/queries'
+import { productMetadata } from '../_utils/seo'
 import { ProductDetails } from './_ui/product-details'
 
 type Props = PageProps<'/[locale]/products/[slug]'>
