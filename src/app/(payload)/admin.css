@@ -71,7 +71,34 @@ html[data-theme='dark'] {
   line-height: 1.25;
 }
 
+.nekora-theme-toggle {
+  display: flex;
+  padding: 4px;
+  border: 0;
+  border-radius: var(--style-radius-s);
+  background: transparent;
+  color: var(--theme-text);
+  cursor: pointer;
+}
+
+.nekora-theme-toggle:hover {
+  background: var(--accent);
+  color: var(--primary);
+}
+
+.nekora-theme-toggle:focus-visible {
+  outline: var(--accessibility-outline);
+  outline-offset: 2px;
+}
+
+.app-header__step-nav-wrapper,
+.app-header__step-nav,
+.app-header__step-nav a:not(.step-nav__home) {
+  min-width: 0;
+}
+
 .step-nav__home {
+  flex-shrink: 0;
   width: auto;
   height: auto;
 }

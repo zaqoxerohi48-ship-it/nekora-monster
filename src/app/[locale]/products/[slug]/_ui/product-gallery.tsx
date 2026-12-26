@@ -26,9 +26,9 @@ export function ProductGallery({ product }: { product: CatalogProduct }) {
     })
     .filter(Boolean)
 
-  if (!slides?.length) return <div className="max-w-lg">{cover}</div>
+  if (!slides?.length) return cover
   return (
-    <Carousel aria-label={t('gallery')} className="w-full max-w-lg">
+    <Carousel aria-label={t('gallery')} className="w-full">
       <CarouselContent className="items-center">
         <CarouselItem>{cover}</CarouselItem>
         {slides}

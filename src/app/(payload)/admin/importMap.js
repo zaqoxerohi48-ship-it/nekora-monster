@@ -13,6 +13,7 @@ import { ParagraphFeatureClient as ParagraphFeatureClient_e70f5e05f09f93e00b997e
 import { FixedToolbarFeatureClient as FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { AdminIcon as AdminIcon_508cd4112230afeb68534aa441dfe3a3 } from '../../../cms/admin-icon'
 import { AdminLogo as AdminLogo_8760ab5102a2ddaaa9bc2e8e249d7bcd } from '../../../cms/admin-logo'
+import { AdminThemeToggle as AdminThemeToggle_2f6b1c509b5820011e98cdfa2f6d1d59 } from '../../../cms/admin-theme-toggle'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -33,6 +34,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#FixedToolbarFeatureClient": FixedToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "/cms/admin-icon#AdminIcon": AdminIcon_508cd4112230afeb68534aa441dfe3a3,
   "/cms/admin-logo#AdminLogo": AdminLogo_8760ab5102a2ddaaa9bc2e8e249d7bcd,
+  "/cms/admin-theme-toggle#AdminThemeToggle": AdminThemeToggle_2f6b1c509b5820011e98cdfa2f6d1d59,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

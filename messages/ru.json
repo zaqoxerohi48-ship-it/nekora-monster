@@ -11,6 +11,9 @@
   "LanguageSwitcher": {
     "label": "Язык"
   },
+  "Breadcrumb": {
+    "label": "Хлебные крошки"
+  },
   "Pagination": {
     "label": "Навигация по страницам",
     "page": "Страница {number}",

@@ -11,6 +11,9 @@
   "LanguageSwitcher": {
     "label": "Limbă"
   },
+  "Breadcrumb": {
+    "label": "Traseu de navigare"
+  },
   "Pagination": {
     "label": "Navigare între pagini",
     "page": "Pagina {number}",

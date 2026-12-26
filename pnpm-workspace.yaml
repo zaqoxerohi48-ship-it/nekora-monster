@@ -4,3 +4,6 @@ allowBuilds:
   esbuild: false
   sharp: false
   unrs-resolver: false
+
+publicHoistPattern:
+  - '@payloadcms/ui'

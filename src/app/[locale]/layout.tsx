@@ -5,6 +5,8 @@ import { Onest, Playfair_Display } from 'next/font/google'
 import { routing } from '@/shared/i18n/routing'
 import { defaultMetadata } from '@/shared/seo'
 import { Toaster } from '@/shared/ui/sonner'
+import { Footer } from '@/widgets/footer'
+import { Header } from '@/widgets/header'
 import '../globals.css'
 
 const onest = Onest({
@@ -32,7 +34,11 @@ export default async function RootLayout({ children }: LayoutProps<'/[locale]'>)
     <html lang={locale} suppressHydrationWarning className={`${onest.variable} ${playfairDisplay.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
-          <NextIntlClientProvider messages={null}>{children}</NextIntlClientProvider>
+          <NextIntlClientProvider messages={null}>
+            <Header />
+            {children}
+            <Footer />
+          </NextIntlClientProvider>
           <Toaster />
         </ThemeProvider>
       </body>

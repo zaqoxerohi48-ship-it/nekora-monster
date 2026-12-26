@@ -22,7 +22,7 @@ export async function ProductGrid({ searchParams }: Props) {
   const { page = requestedPage, totalPages } = products
   return (
     <>
-      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6 lg:grid-cols-4 xl:grid-cols-5">
         {products.docs.map((product, index) => (
           <li key={product.id}>
             <ProductCard product={product} eager={index === 0} />

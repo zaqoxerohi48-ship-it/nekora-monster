@@ -45,7 +45,10 @@ export default buildConfig({
     avatar: { Component: { path: '/cms/admin-icon#AdminIcon', serverProps: { avatar: true } } },
     dateFormat: 'dd.MM.yyyy HH:mm',
     importMap: { baseDir: path.resolve('src') },
-    components: { graphics: { Logo: '/cms/admin-logo#AdminLogo', Icon: '/cms/admin-icon#AdminIcon' } },
+    components: {
+      actions: ['/cms/admin-theme-toggle#AdminThemeToggle'],
+      graphics: { Logo: '/cms/admin-logo#AdminLogo', Icon: '/cms/admin-icon#AdminIcon' }
+    },
     meta: {
       titleSuffix: '— Nekora Monster',
       icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/logo.svg' }],

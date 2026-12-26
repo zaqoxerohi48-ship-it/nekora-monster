@@ -11,6 +11,9 @@
   "LanguageSwitcher": {
     "label": "Language"
   },
+  "Breadcrumb": {
+    "label": "Breadcrumbs"
+  },
   "Pagination": {
     "label": "Pagination",
     "page": "Page {number}",
