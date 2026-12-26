@@ -1,8 +1,10 @@
 import { APIError, type CollapsibleField, type CollectionConfig } from 'payload'
+import sharp from 'sharp'
 import { isAdmin } from '../access.ts'
 import { translations } from '../translations.ts'
 
 const IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/avif']
+const WEBP_FORMAT = { format: 'webp', options: { quality: 85 } } as const
 export const imagesOnly = { mimeType: { in: IMAGE_TYPES } }
 export const MAX_UPLOAD_BYTES = 32 * 1024 * 1024
 
@@ -19,12 +21,24 @@ export const Media: CollectionConfig = {
   },
   upload: {
     mimeTypes: [...IMAGE_TYPES, 'video/mp4', 'video/webm'],
+    formatOptions: WEBP_FORMAT,
     imageSizes: [
-      { name: 'card', width: 480, withoutEnlargement: true },
-      { name: 'detail', width: 1200, withoutEnlargement: true }
+      { name: 'card', width: 480, withoutEnlargement: true, formatOptions: WEBP_FORMAT },
+      { name: 'detail', width: 1200, withoutEnlargement: true, formatOptions: WEBP_FORMAT }
     ]
   },
   hooks: {
+    beforeChange: [
+      async ({ data, req }) => {
+        const edits = req.query.uploadEdits
+        if (!req.file || data.mimeType !== 'image/webp' || !edits || typeof edits !== 'object' || !('crop' in edits) || !edits.crop) return data
+
+        // Payload 3.97 crops the source bytes after assigning the WebP filename and MIME type.
+        const buffer = await sharp(req.file.data, { animated: true }).webp(WEBP_FORMAT.options).toBuffer()
+        req.file = { ...req.file, data: buffer, size: buffer.length, mimetype: data.mimeType, name: data.filename }
+        return { ...data, filesize: buffer.length }
+      }
+    ],
     beforeOperation: [
       ({ req, operation }) => {
         if ((operation === 'create' || operation === 'update') && req.file) {

@@ -2,30 +2,51 @@ import { Suspense } from 'react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { siteConfig } from '@/shared/config/site'
-import { Link } from '@/shared/i18n/navigation'
+import { NavigationLink } from '@/shared/ui/navigation-link'
 import { Skeleton } from '@/shared/ui/skeleton'
 import { ThemeToggle } from '@/shared/ui/theme-toggle'
 import { LanguageSwitcher } from './ui/language-switcher'
+import { MainNavigation } from './ui/main-navigation'
+import { MobileMenu } from './ui/mobile-menu'
 
 export function Header() {
   const t = useTranslations()
+  const navigation = {
+    label: t('Navigation.main'),
+    items: [
+      { href: '/products', label: t('Catalog.title') },
+      { href: '/new', label: t('Navigation.new') },
+      { href: '/sale', label: t('Navigation.sale') },
+      { href: '/contacts', label: t('Navigation.contacts') }
+    ]
+  } as const
+
+  const controls = (
+    <>
+      <Suspense fallback={<Skeleton className="h-9 w-28" />}>
+        <LanguageSwitcher label={t('LanguageSwitcher.label')} />
+      </Suspense>
+      <ThemeToggle label={t('ThemeToggle.label')} />
+    </>
+  )
 
   return (
     <header className="border-b bg-card text-card-foreground">
-      <div className="container mx-auto flex flex-wrap items-center gap-2 px-4 py-4 sm:gap-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 text-lg font-bold">
+      <div className="container mx-auto flex items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:grid lg:grid-cols-[1fr_auto_1fr]">
+        <NavigationLink
+          href="/"
+          className="flex w-fit items-center gap-2 rounded-lg text-lg font-bold whitespace-nowrap transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring active:text-primary"
+        >
           <Image src="/logo.svg" width={42} height={35} alt={siteConfig.name} unoptimized />
           <span aria-hidden="true" className="hidden sm:inline">
             Nekora Monster
           </span>
-        </Link>
-        <Link href="/products" className="me-auto text-sm font-semibold text-primary hover:text-foreground">
-          {t('Catalog.title')}
-        </Link>
-        <Suspense fallback={<Skeleton className="h-9 w-28" />}>
-          <LanguageSwitcher label={t('LanguageSwitcher.label')} />
-        </Suspense>
-        <ThemeToggle label={t('ThemeToggle.label')} />
+        </NavigationLink>
+        <MainNavigation {...navigation} />
+        <div className="hidden items-center gap-4 justify-self-end lg:flex">{controls}</div>
+        <MobileMenu navigation={navigation} openLabel={t('Navigation.open')} closeLabel={t('Navigation.close')}>
+          {controls}
+        </MobileMenu>
       </div>
     </header>
   )

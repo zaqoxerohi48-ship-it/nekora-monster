@@ -3,7 +3,7 @@ import { createNavigation } from 'next-intl/navigation'
 import { siteConfig } from '@/shared/config/site'
 import { routing } from './routing'
 
-export const { getPathname, Link } = createNavigation(routing)
+export const { getPathname, Link, usePathname } = createNavigation(routing)
 
 export type LocalizedHref = Parameters<typeof getPathname>[0]['href']
 

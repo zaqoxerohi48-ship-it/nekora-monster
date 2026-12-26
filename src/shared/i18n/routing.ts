@@ -9,7 +9,13 @@ export const routing = defineRouting({
   alternateLinks: false,
   pathnames: {
     '/': '/',
-    '/products': '/products',
+    '/products': '/catalog',
+    '/new': '/new',
+    '/sale': '/sale',
+    '/contacts': '/contacts',
+    '/about': '/about',
+    '/delivery': '/delivery',
+    '/privacy': '/privacy',
     '/products/[slug]': '/products/[slug]'
   }
 })

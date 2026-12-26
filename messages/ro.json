@@ -21,7 +21,7 @@
     "next": "Înainte"
   },
   "Catalog": {
-    "title": "Produse",
+    "title": "Catalog",
     "description": "Descoperă figurinele anime NekoraMonster, cu fotografii, prețuri și informații despre disponibilitate.",
     "empty": "Nu există produse disponibile.",
     "in_stock": "În stoc",
@@ -33,5 +33,18 @@
     "nextSlide": "Diapozitivul următor",
     "video": "Vezi videoclipul",
     "notFound": "Produsul nu a fost găsit"
+  },
+  "Navigation": {
+    "new": "Noutăți",
+    "sale": "Promoții",
+    "contacts": "Contact",
+    "about": "Despre noi",
+    "delivery": "Livrare și plată",
+    "privacy": "Politica de confidențialitate",
+    "shop": "Magazin",
+    "customers": "Pentru clienți",
+    "main": "Navigare principală",
+    "open": "Deschide meniul",
+    "close": "Închide meniul"
   }
 }
