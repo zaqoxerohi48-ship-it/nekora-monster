@@ -10,5 +10,25 @@
   },
   "LanguageSwitcher": {
     "label": "Язык"
+  },
+  "Pagination": {
+    "label": "Навигация по страницам",
+    "page": "Страница {number}",
+    "previous": "Назад",
+    "next": "Далее"
+  },
+  "Catalog": {
+    "title": "Товары",
+    "description": "Каталог аниме-фигурок NekoraMonster с фотографиями, ценами и информацией о наличии.",
+    "empty": "Товаров пока нет.",
+    "in_stock": "В наличии",
+    "out_of_stock": "Нет в наличии",
+    "preorder": "Предзаказ",
+    "on_request": "Под заказ",
+    "gallery": "Фото и видео товара",
+    "previousSlide": "Предыдущий слайд",
+    "nextSlide": "Следующий слайд",
+    "video": "Смотреть видео",
+    "notFound": "Товар не найден"
   }
 }

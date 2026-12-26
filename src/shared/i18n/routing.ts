@@ -5,5 +5,11 @@ export const routing = defineRouting({
   defaultLocale: 'ru',
   localePrefix: 'as-needed',
   localeDetection: false,
-  localeCookie: false
+  localeCookie: false,
+  alternateLinks: false,
+  pathnames: {
+    '/': '/',
+    '/products': '/products',
+    '/products/[slug]': '/products/[slug]'
+  }
 })

@@ -10,5 +10,25 @@
   },
   "LanguageSwitcher": {
     "label": "Language"
+  },
+  "Pagination": {
+    "label": "Pagination",
+    "page": "Page {number}",
+    "previous": "Previous",
+    "next": "Next"
+  },
+  "Catalog": {
+    "title": "Products",
+    "description": "Browse NekoraMonster anime figures with photos, prices and availability.",
+    "empty": "No products available.",
+    "in_stock": "In stock",
+    "out_of_stock": "Out of stock",
+    "preorder": "Pre-order",
+    "on_request": "On request",
+    "gallery": "Product photos and videos",
+    "previousSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "video": "Watch video",
+    "notFound": "Product not found"
   }
 }

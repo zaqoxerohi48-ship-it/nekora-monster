@@ -1,5 +1,4 @@
 import { getLocale, getTranslations } from 'next-intl/server'
-import { getPathname } from '@/shared/i18n/navigation'
 import { createMetadata } from '@/shared/seo'
 
 export async function generateMetadata() {
@@ -7,6 +6,7 @@ export async function generateMetadata() {
   return createMetadata({
     title: t('title'),
     description: t('metadata.description'),
-    pathname: getPathname({ href: '/', locale })
+    locale,
+    href: '/'
   })
 }

@@ -67,8 +67,10 @@ export interface Config {
   }
   blocks: {}
   collections: {
-    users: User
+    products: Product
+    series: Series
     media: Media
+    users: User
     'payload-kv': PayloadKv
     'payload-locked-documents': PayloadLockedDocument
     'payload-preferences': PayloadPreference
@@ -76,8 +78,10 @@ export interface Config {
   }
   collectionsJoins: {}
   collectionsSelect: {
-    users: UsersSelect<false> | UsersSelect<true>
+    products: ProductsSelect<false> | ProductsSelect<true>
+    series: SeriesSelect<false> | SeriesSelect<true>
     media: MediaSelect<false> | MediaSelect<true>
+    users: UsersSelect<false> | UsersSelect<true>
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>
@@ -86,10 +90,10 @@ export interface Config {
   db: {
     defaultIDType: number
   }
-  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('ru' | 'ro' | 'en') | ('ru' | 'ro' | 'en')[]
+  fallbackLocale: null
   globals: {}
   globalsSelect: {}
-  locale: 'ru' | 'ro' | 'en'
+  locale: null
   widgets: {
     collections: CollectionsWidget
   }
@@ -115,6 +119,184 @@ export interface UserAuthOperations {
   unlock: {
     email: string
     password: string
+  }
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products".
+ */
+export interface Product {
+  id: number
+  title: string
+  price?: number | null
+  availability: 'in_stock' | 'out_of_stock' | 'preorder' | 'on_request'
+  series?: (number | null) | Series
+  /**
+   * Строчные латинские буквы, цифры и дефисы. При изменении старые ссылки перестанут работать.
+   */
+  slug: string
+  sku?: string | null
+  compareAtPrice?: number | null
+  manufacturer?: string | null
+  scale?: string | null
+  heightCm?: number | null
+  material?: string | null
+  specifications?:
+    | {
+        label: string
+        value: string
+        ro?: {
+          label?: string | null
+          value?: string | null
+        }
+        en?: {
+          label?: string | null
+          value?: string | null
+        }
+        id?: string | null
+      }[]
+    | null
+  featured?: boolean | null
+  shortDescription?: string | null
+  description?: {
+    root: {
+      type: string
+      children: {
+        type: any
+        version: number
+        [k: string]: unknown
+      }[]
+      direction: ('ltr' | 'rtl') | null
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
+      indent: number
+      version: number
+    }
+    [k: string]: unknown
+  } | null
+  ro?: {
+    title?: string | null
+    shortDescription?: string | null
+    description?: {
+      root: {
+        type: string
+        children: {
+          type: any
+          version: number
+          [k: string]: unknown
+        }[]
+        direction: ('ltr' | 'rtl') | null
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
+        indent: number
+        version: number
+      }
+      [k: string]: unknown
+    } | null
+    material?: string | null
+  }
+  en?: {
+    title?: string | null
+    shortDescription?: string | null
+    description?: {
+      root: {
+        type: string
+        children: {
+          type: any
+          version: number
+          [k: string]: unknown
+        }[]
+        direction: ('ltr' | 'rtl') | null
+        format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | ''
+        indent: number
+        version: number
+      }
+      [k: string]: unknown
+    } | null
+    material?: string | null
+  }
+  coverImage: number | Media
+  gallery?:
+    | {
+        asset: number | Media
+        caption?: string | null
+        ro?: {
+          caption?: string | null
+        }
+        en?: {
+          caption?: string | null
+        }
+        poster?: (number | null) | Media
+        id?: string | null
+      }[]
+    | null
+  updatedAt: string
+  createdAt: string
+  _status?: ('draft' | 'published') | null
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "series".
+ */
+export interface Series {
+  id: number
+  title: string
+  /**
+   * Строчные латинские буквы, цифры и дефисы. При изменении старые ссылки перестанут работать.
+   */
+  slug: string
+  description?: string | null
+  ro?: {
+    title?: string | null
+    description?: string | null
+  }
+  en?: {
+    title?: string | null
+    description?: string | null
+  }
+  updatedAt: string
+  createdAt: string
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media".
+ */
+export interface Media {
+  id: number
+  alt?: string | null
+  ro?: {
+    alt?: string | null
+  }
+  en?: {
+    alt?: string | null
+  }
+  _objectKey?: string | null
+  updatedAt: string
+  createdAt: string
+  url?: string | null
+  thumbnailURL?: string | null
+  filename?: string | null
+  mimeType?: string | null
+  filesize?: number | null
+  width?: number | null
+  height?: number | null
+  focalX?: number | null
+  focalY?: number | null
+  sizes?: {
+    card?: {
+      url?: string | null
+      width?: number | null
+      height?: number | null
+      mimeType?: string | null
+      filesize?: number | null
+      filename?: string | null
+    }
+    detail?: {
+      url?: string | null
+      width?: number | null
+      height?: number | null
+      mimeType?: string | null
+      filesize?: number | null
+      filename?: string | null
+    }
   }
 }
 /**
@@ -146,26 +328,6 @@ export interface User {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media".
- */
-export interface Media {
-  id: number
-  alt?: string | null
-  _objectKey?: string | null
-  updatedAt: string
-  createdAt: string
-  url?: string | null
-  thumbnailURL?: string | null
-  filename?: string | null
-  mimeType?: string | null
-  filesize?: number | null
-  width?: number | null
-  height?: number | null
-  focalX?: number | null
-  focalY?: number | null
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -189,12 +351,20 @@ export interface PayloadLockedDocument {
   id: number
   document?:
     | ({
-        relationTo: 'users'
-        value: number | User
+        relationTo: 'products'
+        value: number | Product
+      } | null)
+    | ({
+        relationTo: 'series'
+        value: number | Series
       } | null)
     | ({
         relationTo: 'media'
         value: number | Media
+      } | null)
+    | ({
+        relationTo: 'users'
+        value: number | User
       } | null)
   globalSlug?: string | null
   user: {
@@ -240,6 +410,159 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "products_select".
+ */
+export interface ProductsSelect<T extends boolean = true> {
+  title?: T
+  price?: T
+  availability?: T
+  series?: T
+  slug?: T
+  sku?: T
+  compareAtPrice?: T
+  manufacturer?: T
+  scale?: T
+  heightCm?: T
+  material?: T
+  specifications?:
+    | T
+    | {
+        label?: T
+        value?: T
+        ro?:
+          | T
+          | {
+              label?: T
+              value?: T
+            }
+        en?:
+          | T
+          | {
+              label?: T
+              value?: T
+            }
+        id?: T
+      }
+  featured?: T
+  shortDescription?: T
+  description?: T
+  ro?:
+    | T
+    | {
+        title?: T
+        shortDescription?: T
+        description?: T
+        material?: T
+      }
+  en?:
+    | T
+    | {
+        title?: T
+        shortDescription?: T
+        description?: T
+        material?: T
+      }
+  coverImage?: T
+  gallery?:
+    | T
+    | {
+        asset?: T
+        caption?: T
+        ro?:
+          | T
+          | {
+              caption?: T
+            }
+        en?:
+          | T
+          | {
+              caption?: T
+            }
+        poster?: T
+        id?: T
+      }
+  updatedAt?: T
+  createdAt?: T
+  _status?: T
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "series_select".
+ */
+export interface SeriesSelect<T extends boolean = true> {
+  title?: T
+  slug?: T
+  description?: T
+  ro?:
+    | T
+    | {
+        title?: T
+        description?: T
+      }
+  en?:
+    | T
+    | {
+        title?: T
+        description?: T
+      }
+  updatedAt?: T
+  createdAt?: T
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "media_select".
+ */
+export interface MediaSelect<T extends boolean = true> {
+  alt?: T
+  ro?:
+    | T
+    | {
+        alt?: T
+      }
+  en?:
+    | T
+    | {
+        alt?: T
+      }
+  _objectKey?: T
+  updatedAt?: T
+  createdAt?: T
+  url?: T
+  thumbnailURL?: T
+  filename?: T
+  mimeType?: T
+  filesize?: T
+  width?: T
+  height?: T
+  focalX?: T
+  focalY?: T
+  sizes?:
+    | T
+    | {
+        card?:
+          | T
+          | {
+              url?: T
+              width?: T
+              height?: T
+              mimeType?: T
+              filesize?: T
+              filename?: T
+            }
+        detail?:
+          | T
+          | {
+              url?: T
+              width?: T
+              height?: T
+              mimeType?: T
+              filesize?: T
+              filename?: T
+            }
+      }
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users_select".
  */
 export interface UsersSelect<T extends boolean = true> {
@@ -261,25 +584,6 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T
         expiresAt?: T
       }
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "media_select".
- */
-export interface MediaSelect<T extends boolean = true> {
-  alt?: T
-  _objectKey?: T
-  updatedAt?: T
-  createdAt?: T
-  url?: T
-  thumbnailURL?: T
-  filename?: T
-  mimeType?: T
-  filesize?: T
-  width?: T
-  height?: T
-  focalX?: T
-  focalY?: T
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

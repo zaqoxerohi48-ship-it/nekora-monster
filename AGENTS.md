@@ -23,7 +23,7 @@ See [PRODUCT.md](PRODUCT.md) for scope and [DESIGN.md](DESIGN.md) for visual dec
 ## Project settings
 
 - Use Node.js 26 LTS, pnpm 12.18.0 and pnpm-lock.yaml. The project uses Next.js 16.5.3 App Router, React 19.3.1, TypeScript 5.9 and Tailwind CSS 4.3 via Turbopack.
-- Keep the root layout and starter page in src/app. Use Server Components by default. Import through `@/*` from src. Keep shadcn Base Nova components in src/shared/ui and theme tokens in src/app/globals.css.
+- Keep App Router routes in `src/app`. Tailwind CSS and shadcn/ui Base Nova are the UI stack. Check `src/shared/ui` and the theme tokens in `src/app/globals.css` first. Compose installed primitives and semantic HTML. Use the official registry for missing components and review changes before installing or overwriting them.
 - Run `pnpm dev` locally. Use `pnpm lint`, `pnpm format:check`, `pnpm typecheck` and `pnpm test:run` for individual checks. `pnpm build` runs only the Next.js production build. Run `pnpm test:e2e` separately. It rebuilds and serves on port 3210.
 - Husky runs lint-staged on commit. Before push it runs all four individual checks followed by the production build. The initial local branch is main. Publishing requires approval.
 
@@ -32,11 +32,34 @@ See [PRODUCT.md](PRODUCT.md) for scope and [DESIGN.md](DESIGN.md) for visual dec
 - Use the confirmed stack. Apply framework-specific guidance only when relevant. Follow existing architecture, naming, formatter and lockfile. Get approval for migrations, new dependencies or tools, component installations or overwrites, commits, pushes, merges and deployments.
 - Change only the requested feature and necessary callers. Preserve user edits, working interactions and adjacent sections. Keep visual changes within the presentation layer. Agree separately on changes to the backend, API, authentication, business logic or wider architecture.
 - Scale implementation and verification to the task’s complexity and risk. Inspect only relevant source files, dependencies and configuration. Load Skills and call MCP tools for a specific question, reusing reliable results before scanning further or repeating diagnostics.
-- Apply KISS, DRY and SOLID pragmatically. Check existing components, hooks, utilities, types, constants and tokens first. Give business rules one owner. Favor readable code and abstractions with a concrete shared responsibility.
+- Apply KISS, DRY and SOLID pragmatically. Prefer the simplest implementation in existing files. Check existing components, hooks, utilities, types, constants and tokens first. Add files or abstractions only when they solve a concrete problem. Give business rules one owner.
 - In the Next.js App Router, prefer Server Components. Limit client boundaries to interaction, effects and browser APIs. Derive values during render. Reserve `useEffect` for external synchronization and `useMemo` or `useCallback` for justified computation or identity needs. Narrow `unknown`, justify unavoidable `any` and fix type or lint failures at their source.
 - Extend shadcn/ui and other primitives through public props, variants, composition and documented slots. Keep project behavior in wrappers around generated files. Verify affected states after upstream changes.
 
 ## Architecture and file organization
+
+- Place code by responsibility, even with one caller. Keep `page.tsx` focused on composition, metadata, route inputs and Suspense boundaries. Reserve `_ui` for components specific to that route and `_utils` for calculations specific to that route.
+- Put general pure functions in `src/shared/utils`, general components in `src/shared/ui` and genuinely reusable React hooks in `src/shared/hooks`. Keep shared code independent of business modules and route implementations. Use plain functions for server calculations. Avoid abstractions for hypothetical uses.
+- Keep catalog rules, queries, URLs and product SEO in `src/catalog`. Components shared by catalog routes that require product data belong in `src/catalog/ui`.
+- Use kebab-case for files and directories, PascalCase for components, types and exported Payload collections, camelCase for functions and variables, and UPPER_SNAKE_CASE for fixed global constants where helpful. Preserve framework conventions, generated files, migration names and standard shadcn component families.
+- Give each primary exported application component its own file. Keep small private views beside their owner. Use simple props, generated Payload types and inferred query projections. Check nullable fields and unpopulated relationships. Avoid speculative props, duplicate data models, factories, services and wrappers around trivial operations.
+- Prefer explicit, locally readable props for simple components. Reuse library and domain types directly. Reserve utility types and inferred return types for cases where they prevent real duplication or drift, such as a selected and localized query result. Avoid chains of utility types for ordinary props.
+- Use `@/*` across modules and relative imports for local siblings. Omit TypeScript extensions except for runtime imports in the native Node dependency graph of `payload --disable-transpile`. Node does not resolve the TypeScript path alias there.
+- Use the localized `Link` from [navigation](src/shared/i18n/navigation.ts) for internal navigation and `getPathname` for URL strings. Keep browser state and handlers in the smallest necessary client component. Share image selection and dimensions through ProductImage.
+- Use [shared pagination](src/shared/utils/pagination.ts) for strict Zod validation of the raw page value and page ranges. Keep it independent of PageProps, CMS types, products and URLs. Use the same parser for metadata and data loading. Resolve search parameters and load data under Suspense for the page body.
+- Use the shared [PaginationNav](src/shared/ui/pagination-nav.tsx) built on shadcn Pagination. Pass `page`, `totalPages` and a `getHref` function. The caller owns route URLs and filters, using [catalogHref](src/catalog/urls.ts) for the catalog. Derive links and active state while rendering. Avoid intermediate view models for simple derived values.
+
+### Payload and rendering
+
+- Follow [catalog, access and indexing rules](PRODUCT.md). Declare each collection separately in `src/cms/collections`. Share fields and access rules only where they enforce the same invariant. Regenerate Payload types and the import map via the CLI. Review SQL against existing data before any migration.
+- Use the official Russian language pack for the admin. Keep the storefront languages in next-intl. Store Russian fields at the document root and optional `ro` and `en` groups in initially collapsed sections. Follow the same convention inside translated rows, series and media. Use ordinary Payload saves without native content localization or per-language publication.
+- Keep fallback and translation eligibility in [catalog localization](src/catalog/localization.ts). Use the same eligibility for sitemap, hreflang, canonical URLs and robots. Derive [product SEO](src/catalog/seo.ts) from content, cover, localized URLs and MDL prices.
+- Public reads stay in [server-only queries](src/catalog/queries.ts) with `overrideAccess: false`, published snapshots, explicit selections, limited population and pagination. Keep request deduplication for the product page and metadata. Avoid per-locale counts and persistent product caches without an invalidation requirement.
+- Keep Cache Components and partial prefetching enabled. Diagnose errors against installed Next.js docs and the installed Payload integration before changing optimizations. Use experimental APIs only for a demonstrated need. Verify production and authenticated development routes.
+- In the public catalog, keep Payload reads behind `await io()` so they run at request time. Stream the grid and product details under Suspense with Skeleton fallbacks. Preserve the static shell and default navigation validation.
+- Both the Payload admin layout and page need `await io()` and `instant = false` for request-specific session and metadata work. Both entry points can initialize the authenticated request independently. Never cache admin data across visitors.
+
+### Existing FSD projects
 
 Apply the following Feature-Sliced Design (FSD) guidance only in existing FSD projects. Choose layers to fit the framework, product and size of the application. A small page can keep its composition in the route. In Next.js App Router, keep route files in `app` and use a non-routing directory if page composition needs a separate home. [FSD layers](https://feature-sliced.design/docs/reference/layers)
 
@@ -46,14 +69,14 @@ A substantial section can use this layout. The primary composition component sit
 widgets/
   example-section/
     ui/
-      SectionContent.tsx
+      section-content.tsx
     model/
-      useSectionBehavior.ts
+      use-section-behavior.ts
     lib/
-      calculateSectionValue.ts
+      calculate-section-value.ts
     config/
-      sectionConfig.ts
-    ExampleSection.tsx
+      section-config.ts
+    example-section.tsx
     index.ts
 ```
 

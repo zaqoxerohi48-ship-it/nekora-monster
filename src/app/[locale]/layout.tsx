@@ -1,3 +1,4 @@
+import { NextIntlClientProvider } from 'next-intl'
 import { getLocale } from 'next-intl/server'
 import { ThemeProvider } from 'next-themes'
 import { Onest, Playfair_Display } from 'next/font/google'
@@ -31,7 +32,7 @@ export default async function RootLayout({ children }: LayoutProps<'/[locale]'>)
     <html lang={locale} suppressHydrationWarning className={`${onest.variable} ${playfairDisplay.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <ThemeProvider attribute="class" defaultTheme="dark" disableTransitionOnChange>
-          {children}
+          <NextIntlClientProvider messages={null}>{children}</NextIntlClientProvider>
           <Toaster />
         </ThemeProvider>
       </body>

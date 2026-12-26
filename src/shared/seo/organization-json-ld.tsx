@@ -1,4 +1,5 @@
 import { siteConfig } from '@/shared/config/site'
+import { JsonLd } from '@/shared/ui/json-ld'
 
 export function OrganizationJsonLd() {
   const organization = {
@@ -9,5 +10,5 @@ export function OrganizationJsonLd() {
     logo: new URL('/logo.svg', siteConfig.url)
   }
 
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }} />
+  return <JsonLd data={organization} />
 }

@@ -1,10 +1,14 @@
 import { type CollectionConfig, Forbidden } from 'payload'
+import { isAdmin } from '../access.ts'
 
 export const Users: CollectionConfig = {
   slug: 'users',
   auth: true,
-  admin: { useAsTitle: 'email' },
+  labels: { singular: 'Администратор', plural: 'Администраторы' },
+  admin: { group: false, hideAPIURL: true, useAsTitle: 'email' },
   access: {
+    read: isAdmin,
+    update: isAdmin,
     create: () => false,
     delete: () => false
   },

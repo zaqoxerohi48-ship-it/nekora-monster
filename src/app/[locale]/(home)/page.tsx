@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { OrganizationJsonLd } from '@/shared/seo'
 import { ThemeToggle } from '@/shared/ui/theme-toggle'
-import { LanguageSwitcher } from './_ui/LanguageSwitcher'
+import { LanguageSwitcher } from './_ui/language-switcher'
 
 export { generateMetadata } from './home-metadata'
 
